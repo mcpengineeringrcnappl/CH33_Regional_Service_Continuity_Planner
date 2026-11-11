@@ -1,0 +1,189 @@
+{
+  "chapter": 33,
+  "title": "Regional Service Continuity Planner",
+  "concept": "Multi-Region, High Availability, Resilience and Disaster Recovery",
+  "domain": "Disaster Recovery",
+  "policy": "Specify RTO/RPO, data replication, split-brain controls, failback and evidence of recovery tests.",
+  "entities": [
+    "Service",
+    "region",
+    "dependency",
+    "recovery objective",
+    "exercise",
+    "result"
+  ],
+  "capabilities": [
+    {
+      "name": "dependency_map",
+      "description": "Dependency map",
+      "server": "primary"
+    },
+    {
+      "name": "rto_rpo_tracking",
+      "description": "RTO/RPO tracking",
+      "server": "primary"
+    },
+    {
+      "name": "failover_plan",
+      "description": "failover plan",
+      "server": "primary"
+    },
+    {
+      "name": "exercise_evidence",
+      "description": "exercise evidence",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "continuity-review",
+  "records": [
+    {
+      "id": "56094ce4-df90-4021-a46c-3e7aa2f50aea",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Service / synthetic alpha",
+      "kind": "Service",
+      "data": {
+        "active_region": "east",
+        "replication_lag_seconds": 15,
+        "rpo_seconds": 60,
+        "rto_seconds": 300,
+        "dependencies": [
+          "identity",
+          "metadata-db",
+          "evidence-store"
+        ]
+      }
+    },
+    {
+      "id": "a39558b9-f2c3-409a-b884-638c4c73083d",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Service / synthetic beta",
+      "kind": "Service",
+      "data": {
+        "active_region": "east",
+        "replication_lag_seconds": 15,
+        "rpo_seconds": 60,
+        "rto_seconds": 300,
+        "dependencies": [
+          "identity",
+          "metadata-db",
+          "evidence-store"
+        ]
+      }
+    },
+    {
+      "id": "b474ce5a-ea1e-4ea6-8834-94875a43de2b",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Service / synthetic alpha",
+      "kind": "Service",
+      "data": {
+        "active_region": "east",
+        "replication_lag_seconds": 15,
+        "rpo_seconds": 60,
+        "rto_seconds": 300,
+        "dependencies": [
+          "identity",
+          "metadata-db",
+          "evidence-store"
+        ]
+      }
+    },
+    {
+      "id": "92090d8b-f7ac-4548-92d9-6604bea33010",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Service / synthetic beta",
+      "kind": "Service",
+      "data": {
+        "active_region": "east",
+        "replication_lag_seconds": 15,
+        "rpo_seconds": 60,
+        "rto_seconds": 300,
+        "dependencies": [
+          "identity",
+          "metadata-db",
+          "evidence-store"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "target_region": "west",
+    "fenced": true
+  },
+  "denied_parameters": {
+    "target_region": "west",
+    "fenced": false
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "target_region": {
+        "type": "string",
+        "default": "west",
+        "maxLength": 1000,
+        "enum": [
+          "east",
+          "west"
+        ]
+      },
+      "fenced": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "active_region": {
+        "type": "string"
+      },
+      "replication_lag_seconds": {
+        "type": "integer"
+      },
+      "rpo_seconds": {
+        "type": "integer"
+      },
+      "rto_seconds": {
+        "type": "integer"
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "active_region",
+      "replication_lag_seconds",
+      "rpo_seconds",
+      "rto_seconds",
+      "dependencies"
+    ]
+  },
+  "ui_port": 5206,
+  "api_port": 8033,
+  "accent": "#9d4c32",
+  "personas": [
+    "Resilience lead",
+    "regional operator",
+    "business continuity manager"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

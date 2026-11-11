@@ -1,0 +1,15 @@
+
+> mcp-ch33-regional-service-continuity-planner@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-w7Blae
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 78ms
+ ✓ src/learning.test.tsx (10 tests) 276ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:27:09
+   Duration  932ms (environment 35%, tests 24%, transform 23%, setup 10%, import 8%)
+
